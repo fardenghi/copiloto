@@ -1,11 +1,11 @@
-# configuración personal y datos de cada uso
+# personal settings and per-session data
 config.toml
-transcripciones/
+transcripts/
 .system-prompt.txt
 
-# se descargan/compilan con ./setup.sh
+# downloaded/built by setup.sh / setup.ps1
 vendor/
-modelos/
+models/
 
 __pycache__/
 .DS_Store
