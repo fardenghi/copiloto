@@ -1,0 +1,56 @@
+# Configuración de copiloto.
+# Copiá este archivo a config.toml (que no se sube al repo) y completalo.
+
+# ─── Quién habla y en qué situación ────────────────────────────────────────────
+# Esto define el tono de las respuestas. Claude te escribe lo que VOS tenés que
+# decir en voz alta, así que conviene describirte bien.
+[persona]
+nombre = "Ana"
+interlocutor = "la entrevistadora"   # a quién le estás respondiendo
+situacion = """
+Estoy en una entrevista técnica para un puesto de backend. Me preguntan sobre
+mi experiencia y sobre el proyecto que construí.
+"""
+tono = """
+Rioplatense, en primera persona, tranquila y directa. Con muletillas naturales
+si salen ("o sea", "básicamente"). Nada de sonar a texto leído.
+"""
+# Opcional: un párrafo de ejemplo de cómo hablás. Es lo que más ayuda a clavar el tono.
+ejemplo = """
+Sí, lo que hicimos fue separar la escritura de la lectura. O sea, el servicio
+escribe en Postgres y publica un evento, y la vista se arma aparte, así que si
+la vista se cae no se pierde nada.
+"""
+
+# ─── Contexto: lo que Claude sabe de tu tema ───────────────────────────────────
+# Todo lo que listes acá se lee al arrancar y se manda a Claude como contexto
+# (cacheado, así que no hace más lenta cada respuesta). Ver README → "Darle contexto".
+[contexto]
+archivos = [
+  "~/proyectos/mi-proyecto/README.md",       # un archivo
+  "~/proyectos/mi-proyecto/docs/**/*.md",    # globs, recursivo con **
+  "~/Documentos/notas-entrevista.md",
+]
+# Repos git a los que se les hace `git pull` al arrancar (por ej. slides que
+# siguen cambiando). Sus archivos igual hay que listarlos en `archivos`.
+actualizar = [
+  # "~/proyectos/mis-slides",
+]
+# Opcional: indicaciones sobre cómo usar el contexto.
+notas = """
+Las notas de la charla están en notas-entrevista.md: si algo choca con los
+docs, priorizá esas notas.
+"""
+
+# ─── Modelos ───────────────────────────────────────────────────────────────────
+[modelo]
+api = "claude-haiku-5-5"   # con ANTHROPIC_API_KEY (lo más rápido)
+plan = "haiku"             # sin API key: usa tu plan de Claude vía `claude -p`
+
+# ─── Audio y transcripción ─────────────────────────────────────────────────────
+[audio]
+idioma = "es"     # código ISO 639-1 (es, en, pt, fr, de, it, ja...) o "auto" para detectarlo
+whisper = "auto"  # "auto" elige el mejor modelo para el idioma (ver README → Idiomas)
+liviano = false   # true: modelos chicos, para máquinas justas (entienden peor)
+contexto_segundos = 60   # cuánta transcripción reciente se manda
+foco_segundos = 30       # el tramo final, donde se espera la pregunta

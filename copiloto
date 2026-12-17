@@ -1,0 +1,6 @@
+#!/bin/bash
+# Arranca copiloto con el Python de su entorno (sin `uv run` en el medio, así Ctrl+C sale limpio).
+cd "$(dirname "$0")"
+PY="$(uv python find --script copiloto.py 2>/dev/null)"
+[ -x "$PY" ] || { uv sync --script copiloto.py -q; PY="$(uv python find --script copiloto.py)"; }
+exec "$PY" copiloto.py "$@"

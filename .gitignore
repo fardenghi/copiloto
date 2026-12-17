@@ -1,0 +1,11 @@
+# configuración personal y datos de cada uso
+config.toml
+transcripciones/
+.system-prompt.txt
+
+# se descargan/compilan con ./setup.sh
+vendor/
+modelos/
+
+__pycache__/
+.DS_Store
